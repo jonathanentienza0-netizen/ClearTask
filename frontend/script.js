@@ -376,33 +376,9 @@ filteredTasks.forEach(task => {
                     uploadButton.textContent = "Upload Proof";
                     uploadButton.className = "upload-proof-btn";
 
-                   
-uploadButton.textContent = "Test Empty Proof";
-
-uploadButton.addEventListener("click", async () => {
-    uploadButton.disabled = true;
-
-    try {
-        const { error } = await supabaseClient.rpc(
-            "complete_my_clearance_task",
-            {
-                p_task_id: task.id,
-                p_file_path: ""
-            }
-        );
-
-        if (error) {
-            alert("Server rejected empty proof: " + error.message);
-        } else {
-            alert("Unexpected success. Check the database.");
-        }
-    } catch (error) {
-        alert("Test error: " + error.message);
-    } finally {
-        uploadButton.disabled = false;
-    }
-});
-
+                    uploadButton.addEventListener("click", () => {
+                        uploadInput.click();
+                    });
                     uploadInput.addEventListener("change", async () => {
                             const file = uploadInput.files[0];
                             if (!file) return;
